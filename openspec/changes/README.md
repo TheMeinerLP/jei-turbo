@@ -29,6 +29,7 @@ its own worktree and pull request. A change starts once all its dependencies are
 | 0 | `add-perf-harness` | test(perf) | - |
 | 0 | `add-load-telemetry` | feat(telemetry) | - |
 | 0 | `add-load-scheduler` | perf(core) | - |
+| 0 | `enforce-architecture-rules` | test(architecture) | - |
 | 1 | `dedupe-creative-tab-ingredients` | perf(vanilla) | - (quick win) |
 | 1 | `speed-up-vanilla-recipe-makers` | perf(vanilla) | - (quick win) |
 | 1 | `incremental-ingredient-visibility` | perf(ingredients) | - (quick win) |
@@ -38,7 +39,10 @@ its own worktree and pull request. A change starts once all its dependencies are
 | 2 | `async-join-pipeline` | perf(core) | `add-load-scheduler`, `lazy-search-indexes` |
 | 2 | `async-search-queries` | perf(search) | `add-load-scheduler`, `lazy-search-indexes` |
 | 3 | `derived-data-cache` | perf(cache) | `lazy-search-indexes`, `async-join-pipeline` |
+| 3 | `early-start-during-world-load` | perf(core) | `async-join-pipeline`, `derived-data-cache` |
+| 3 | `harden-security-boundaries` | feat(security) | threat model now; limits land with cache and network |
 | 3 | one change per accelerated plugin (farmersdelight, create, botanypots, industrialforegoing, sophisticatedstorage, kubejs) | perf(compat) | `add-plugin-acceleration-framework`, profile from `add-perf-harness` |
+| 4 | `server-assisted-index-sync` | feat(network) | `derived-data-cache`, `harden-security-boundaries`; spike decides go/no-go |
 
 Waves 0 and 1 run together: quick wins do not need the scheduler, and their effect is
 visible on the client with the telemetry report.
