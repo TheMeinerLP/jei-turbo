@@ -11,6 +11,7 @@ JEI starts only after login and the first recipe sync. Much of its input is know
 
 - Start the parts of the load that depend only on client registries and resources (ingredient list, names, identifiers, mod names, cache lookup) during world load, in the background.
 - In single player, read recipes and tags from the integrated server as soon as it has loaded them, and run JEI's recipe stage in parallel with world generation; plugin callbacks still run on the render thread in upstream order.
+- Pre-cache tooltip search text while the title screen, server list or a loading screen is shown, using idle frames and worker threads, and store it in the derived-data cache.
 - Reconcile early results with the data actually synced at login and discard anything that differs.
 
 ## Capabilities

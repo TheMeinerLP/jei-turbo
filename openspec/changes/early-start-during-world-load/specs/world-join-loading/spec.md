@@ -26,3 +26,18 @@ Results computed before login SHALL be compared with the data synced at login, a
 #### Scenario: Server sends different tags
 - **WHEN** tags synced at login differ from those used for the early build
 - **THEN** affected index parts are rebuilt and no stale search result is shown
+
+### Requirement: Tooltip pre-caching on the title screen
+While the title screen, server list or a loading screen is shown, JEI SHALL use idle render frames and worker threads to compute tooltip search text for all ingredients from client-only data, within the per-frame budget, and SHALL store it in the derived-data cache.
+
+#### Scenario: Idle in the main menu
+- **WHEN** the player stays on the title screen for 30 s in the ATM10 reference pack before joining
+- **THEN** the subsequent cold join computes no tooltip for indexing except those that depend on server data
+
+#### Scenario: Menu stays smooth
+- **WHEN** tooltip pre-caching runs on the title screen
+- **THEN** no menu frame is delayed by more than 16 ms by JEI
+
+#### Scenario: Server-dependent tooltips
+- **WHEN** a tooltip depends on registries synced from the server, such as data-driven enchantments
+- **THEN** it is recomputed after login if the synced data differs from what pre-caching used
